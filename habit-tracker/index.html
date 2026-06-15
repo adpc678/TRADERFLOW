@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="header__title">Habit Tracker</h1>
+      <p class="header__date" id="today-date"></p>
+    </header>
+
+    <section class="add-habit">
+      <form class="add-habit__form" id="add-habit-form">
+        <input
+          type="text"
+          class="add-habit__input"
+          id="habit-input"
+          placeholder="Add a new habit..."
+          maxlength="60"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn--primary">Add</button>
+      </form>
+    </section>
+
+    <section class="habits-section">
+      <div class="habits-summary" id="habits-summary"></div>
+      <ul class="habit-list" id="habit-list"></ul>
+      <div class="empty-state" id="empty-state">
+        <p class="empty-state__icon">🌱</p>
+        <p class="empty-state__text">No habits yet. Add one above to get started!</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
