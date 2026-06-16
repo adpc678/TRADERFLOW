@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TraderFlow — Market Intelligence</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
+    h1   { color: #1a1a2e; }
+    input  { padding: 8px; width: 70%; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 8px 16px; background: #1a1a2e; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    ul   { list-style: none; padding: 0; }
+    li   { padding: 10px; margin: 6px 0; background: #f4f4f4; border-radius: 4px; }
+    .error { color: red; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>TraderFlow</h1>
+  <h2>Tracked Companies</h2>
+
+  <div>
+    <input id="companyInput" type="text" placeholder="Enter company name (e.g. Apple Inc)" />
+    <button onclick="addCompany()">Track</button>
+    <p class="error" id="errorMsg"></p>
+  </div>
+
+  <ul id="companyList"></ul>
+
+  <script>
+    const API = "http://localhost:5000";
+
+    // Runs once when the page loads — fetches existing companies
+    async function loadCompanies() {
+      const response = await fetch(`${API}/companies`);
+      const companies = await response.json();
+      renderList(companies);
+    }
+
+    async function addCompany() {
+      const input = document.getElementById("companyInput");
+      const name = input.value.trim();
+      document.getElementById("errorMsg").textContent = "";
+
+      if (!name) {
+        document.getElementById("errorMsg").textContent = "Please enter a company name.";
+        return;
+      }
+
+      // This is the HTTP POST request — sending data TO the server
+      const response = await fetch(`${API}/companies`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
+
+      if (response.ok) {
+        input.value = "";
+        loadCompanies(); // Refresh the list
+      }
+    }
+
+    function renderList(companies) {
+      const list = document.getElementById("companyList");
+      list.innerHTML = companies
+        .map(c => `<li>#${c.id} — ${c.name}</li>`)
+        .join("");
+    }
+
+    // Kick off the first load
+    loadCompanies();
+  </script>
+</body>
+</html>
